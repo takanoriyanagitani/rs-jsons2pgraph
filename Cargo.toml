@@ -1,0 +1,48 @@
+[package]
+name = "rs-jsons2pgraph"
+version = "0.1.0"
+edition = "2024"
+
+exclude = [
+]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "forbid"
+expect_used = "forbid"
+panic = "forbid"
+
+[profile.release-wasi]
+inherits = "release"
+lto = true
+strip = true
+opt-level = 's'
+codegen-units = 1
+
+[[bin]]
+name = "jsons2pgraph"
+
+[dependencies.petgraph]
+version = "0.8.3"
+default-features = false
+features = [
+  "std",
+  "serde-1",
+]
+
+[dependencies.serde_json]
+version = "1.0.157"
+default-features = false
+features = [
+  "std",
+]
+
+[dependencies.serde]
+version = "1.0.230"
+default-features = false
+features = [
+  "std",
+  "derive",
+]
